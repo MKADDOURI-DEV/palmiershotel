@@ -56,15 +56,10 @@ export default function Header() {
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Palmiers Hôtel Club — Accueil">
-            <AppLogo size={36} />
-            <div className="hidden sm:block">
-              <div className={`text-sm font-extrabold tracking-tight leading-none ${scrolled ? 'text-foreground' : 'text-white'}`}>
-                PALMIERS
-              </div>
-              <div className={`text-xs font-semibold tracking-widest uppercase ${scrolled ? 'text-muted-foreground' : 'text-white/80'}`}>
-                HÔTEL CLUB
-              </div>
-            </div>
+            <AppLogo
+              size={96}
+              className={`[&_img]:h-12 sm:[&_img]:h-16 [&_img]:w-auto ${scrolled ? '' : '[&_img]:invert'}`}
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -163,11 +158,7 @@ export default function Header() {
             {/* Mobile Header */}
             <div className="flex items-center justify-between p-5 border-b border-border">
               <div className="flex items-center gap-2">
-                <AppLogo size={32} />
-                <div>
-                  <div className="text-sm font-extrabold tracking-tight text-foreground leading-none">PALMIERS</div>
-                  <div className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">HÔTEL CLUB</div>
-                </div>
+                <AppLogo size={96} className="[&_img]:h-12 [&_img]:w-auto" />
               </div>
               <button
                 onClick={() => setMobileOpen(false)}

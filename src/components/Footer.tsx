@@ -17,11 +17,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-3" aria-label="Palmiers Hôtel Club">
-              <AppLogo size={40} />
-              <div>
-                <div className="font-extrabold tracking-tight text-foreground text-base leading-tight">PALMIERS</div>
-                <div className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">HÔTEL CLUB</div>
-              </div>
+              <AppLogo size={128} className="[&_img]:h-20 [&_img]:w-auto" />
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-[220px]">
               {t('footer', 'tagline')}
