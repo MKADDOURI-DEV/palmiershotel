@@ -7,6 +7,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import { HOTEL_CONFIG } from '@/lib/config';
 import BookingModal from '@/components/BookingModal';
 
+const HERO_SLIDES = [
+  { src: '/assets/images/hotel/piscine.webp', alt: 'Piscine de l’hôtel' },
+  { src: '/assets/images/hotel/jardin.webp', alt: 'Jardin et fontaine' },
+  { src: '/assets/images/hotel/terrasse.webp', alt: 'Terrasse de l’hôtel' },
+  { src: '/assets/images/hotel/restaurant.webp', alt: 'Restaurant côté jardin' },
+];
+
 export default function HeroSection() {
   const { t } = useLanguage();
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -16,13 +23,11 @@ export default function HeroSection() {
       <section className="relative min-h-screen flex items-end pb-20 pt-0 overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
-          <AppImage
-            src="https://images.unsplash.com/photo-1715125176619-7f31842f0e74"
-            alt="Piscine extérieure entourée de palmiers avec eau turquoise sous ciel bleu marocain clair"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover" />
+          {HERO_SLIDES.map((slide, i) => (
+            <div key={slide.src} className="hero-slide" style={{ animationDelay: `${i * 6 - 2}s` }}>
+              <AppImage src={slide.src} alt={slide.alt} fill priority={i === 0} sizes="100vw" className="object-cover" />
+            </div>
+          ))}
           
           {/* Gradient scrim — dark at bottom for text legibility */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20" />

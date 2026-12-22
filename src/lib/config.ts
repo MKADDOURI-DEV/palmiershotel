@@ -2,6 +2,9 @@
 // HOTEL CONFIGURATION — Edit this file to update all content
 // ============================================================
 
+export const BOOKING_URL =
+  'https://palmiershotelclub.nozoul.ma/#/be/20d91fed-a6ef-4913-9190-06268fd0a64b/book';
+
 export const HOTEL_CONFIG = {
   name: 'Palmiers Hôtel Club',
   tagline: {
@@ -62,10 +65,7 @@ export const ROOMS_CONFIG = [
   descEn: 'Comfortable 36 m² room with double bed or twin beds, balcony and view depending on availability. Ideal for couples and solo travelers.',
   descAr: 'غرفة مريحة بمساحة 36 م² مع سرير مزدوج أو سريرين منفردين وشرفة وإطلالة حسب التوفر.',
   amenities: ['Climatisation', 'Salle de bain privée', 'TV écran plat', 'Wi-Fi gratuit', 'Balcon', 'Bureau', 'Armoire', 'Sèche-cheveux', 'Articles de toilette'],
-  images: [
-  'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80'],
+  images: ['/assets/images/hotel/double-1.webp', '/assets/images/hotel/double-2.webp', '/assets/images/hotel/double-3.webp', '/assets/images/hotel/salle-de-bain.webp'],
 
   alt: 'Chambre double élégante avec literie blanche et décor marocain chaleureux'
 },
@@ -81,10 +81,7 @@ export const ROOMS_CONFIG = [
   descEn: 'Spacious 40 m² room with three single beds, balcony with pool and mountain views. Perfect for groups and families.',
   descAr: 'غرفة فسيحة 40 م² بثلاثة أسرة منفردة وشرفة مطلة على المسبح والجبال.',
   amenities: ['Vue piscine', 'Vue montagne', 'Balcon', 'Terrasse', 'Climatisation', 'Salle de bain privée', 'TV', 'Wi-Fi gratuit', 'Bouilloire'],
-  images: [
-  'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1571508601891-ca5e7a713859?auto=format&fit=crop&w=800&q=80'],
+  images: ['/assets/images/hotel/vue-piscine-1.webp', '/assets/images/hotel/vue-piscine-2.webp', '/assets/images/hotel/salle-de-bain.webp'],
 
   alt: 'Chambre triple lumineuse avec vue sur piscine et paysage montagneux marocain'
 },
@@ -100,10 +97,7 @@ export const ROOMS_CONFIG = [
   descEn: 'Family room of 36 m² with one double bed and one single bed, balcony with garden, pool or mountain view. The ideal solution for small families.',
   descAr: 'غرفة عائلية 36 م² بسرير مزدوج وسرير منفرد وشرفة مطلة على الحديقة أو المسبح أو الجبال.',
   amenities: ['Balcon', 'Vue jardin / piscine / montagne', 'Climatisation', 'Salle de bain privée', 'TV', 'Wi-Fi gratuit', 'Lit double + lit simple'],
-  images: [
-  'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80'],
+  images: ['/assets/images/hotel/familiale-1.webp', '/assets/images/hotel/familiale-2.webp', '/assets/images/hotel/familiale-3.webp', '/assets/images/hotel/salle-de-bain.webp'],
 
   alt: 'Chambre familiale avec lit double et lit simple, décoration marocaine et lumière naturelle'
 }];

@@ -280,3 +280,6 @@
     font-family: 'Noto Naskh Arabic', var(--font-sans);
   }
 }
+.hero-slide { position: absolute; inset: 0; opacity: 0; animation: hero-fade 24s infinite; }
+@keyframes hero-fade { 0% { opacity: 0 } 8%, 25% { opacity: 1 } 33%, 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .hero-slide { animation: none } .hero-slide:first-child { opacity: 1 } }
