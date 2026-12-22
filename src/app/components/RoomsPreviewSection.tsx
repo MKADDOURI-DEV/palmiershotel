@@ -60,8 +60,7 @@ export default function RoomsPreviewSection() {
                   <div className="absolute bottom-3 left-3 glass-card px-3 py-1.5 rounded-full flex items-center gap-1.5">
                     <Icon name="UserGroupIcon" size={13} className="text-foreground" />
                     <span className="text-xs font-bold text-foreground">{room.capacity} {t('rooms', 'capacity')}</span>
-                    <span className="text-xs text-muted-foreground mx-1">·</span>
-                    <span className="text-xs font-bold text-foreground">{room.size} {t('rooms', 'size')}</span>
+                    {room.size && <span className="text-xs font-bold text-foreground">· {room.size} {t('rooms', 'size')}</span>}
                   </div>
                 </div>
 

@@ -128,7 +128,7 @@ export default function ChambresContent() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="pill-primary text-[10px]">
-                    {room.capacity} {t('rooms', 'capacity')} · {room.size} {t('rooms', 'size')}
+                    {room.capacity} {t('rooms', 'capacity')} {room.size ? `· ${room.size} ${t('rooms', 'size')}` : ''}
                   </span>
                 </div>
                 <h2 className="text-section font-extrabold tracking-tight text-foreground">

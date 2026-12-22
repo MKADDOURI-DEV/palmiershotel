@@ -71,52 +71,49 @@ export const HOTEL_CONFIG = {
 
 export const ROOMS_CONFIG = [
 {
-  id: 'double-twin',
-  slug: 'chambre-double-twin',
-  nameFr: 'Chambre Double / Twin',
-  nameEn: 'Double / Twin Room',
-  nameAr: 'غرفة مزدوجة / توأم',
+  id: 'suite',
+  slug: 'chambre-suite',
+  nameFr: 'Suite',
+  nameEn: 'Suite',
+  nameAr: 'جناح',
+  size: null,
+  capacity: 2,
+  descFr: 'La suite du Palmiers Hôtel Club. Contactez-nous pour les détails.',
+  descEn: 'The Palmiers Hôtel Club suite. Contact us for details.',
+  descAr: 'جناح فندق نادي النخيل. اتصلوا بنا لمعرفة التفاصيل.',
+  amenities: ['Climatisation', 'Salle de bain privée', 'TV', 'Wi-Fi gratuit'],
+  images: ['/assets/images/hotel/vue-piscine-1.webp', '/assets/images/hotel/vue-piscine-2.webp'],
+  alt: 'Vue sur la piscine de l’hôtel'
+},
+{
+  id: 'double',
+  slug: 'chambre-double',
+  nameFr: 'Chambre Double',
+  nameEn: 'Double Room',
+  nameAr: 'غرفة مزدوجة',
   size: 36,
   capacity: 2,
-  descFr: 'Chambre confortable de 36 m² avec lit double ou deux lits simples, balcon et vue selon disponibilité. Idéale pour les couples et les voyageurs en solo.',
-  descEn: 'Comfortable 36 m² room with double bed or twin beds, balcony and view depending on availability. Ideal for couples and solo travelers.',
-  descAr: 'غرفة مريحة بمساحة 36 م² مع سرير مزدوج أو سريرين منفردين وشرفة وإطلالة حسب التوفر.',
-  amenities: ['Climatisation', 'Salle de bain privée', 'TV écran plat', 'Wi-Fi gratuit', 'Balcon', 'Bureau', 'Armoire', 'Sèche-cheveux', 'Articles de toilette'],
+  descFr: 'Chambre avec lit double, pour les couples et les voyageurs en solo.',
+  descEn: 'Room with a double bed, for couples and solo travelers.',
+  descAr: 'غرفة بسرير مزدوج للأزواج والمسافرين المنفردين.',
+  amenities: ['Climatisation', 'Salle de bain privée', 'TV', 'Wi-Fi gratuit'],
   images: ['/assets/images/hotel/double-1.webp', '/assets/images/hotel/double-2.webp', '/assets/images/hotel/double-3.webp', '/assets/images/hotel/salle-de-bain.webp'],
-
-  alt: 'Chambre double élégante avec literie blanche et décor marocain chaleureux'
+  alt: 'Chambre avec lit double'
 },
 {
-  id: 'triple-vue-piscine',
-  slug: 'chambre-triple-vue-piscine',
-  nameFr: 'Chambre Triple — Vue Piscine',
-  nameEn: 'Triple Room — Pool View',
-  nameAr: 'غرفة ثلاثية - إطلالة على المسبح',
-  size: 40,
+  id: 'triple',
+  slug: 'chambre-triple',
+  nameFr: 'Chambre Triple',
+  nameEn: 'Triple Room',
+  nameAr: 'غرفة ثلاثية',
+  size: null,
   capacity: 3,
-  descFr: 'Spacieuse chambre de 40 m² avec trois lits simples, balcon avec vue sur la piscine et les montagnes environnantes. Parfaite pour les groupes et les familles.',
-  descEn: 'Spacious 40 m² room with three single beds, balcony with pool and mountain views. Perfect for groups and families.',
-  descAr: 'غرفة فسيحة 40 م² بثلاثة أسرة منفردة وشرفة مطلة على المسبح والجبال.',
-  amenities: ['Vue piscine', 'Vue montagne', 'Balcon', 'Terrasse', 'Climatisation', 'Salle de bain privée', 'TV', 'Wi-Fi gratuit', 'Bouilloire'],
-  images: ['/assets/images/hotel/vue-piscine-1.webp', '/assets/images/hotel/vue-piscine-2.webp', '/assets/images/hotel/salle-de-bain.webp'],
-
-  alt: 'Chambre triple lumineuse avec vue sur piscine et paysage montagneux marocain'
-},
-{
-  id: 'double-familiale',
-  slug: 'chambre-double-familiale',
-  nameFr: 'Chambre Double Familiale',
-  nameEn: 'Family Double Room',
-  nameAr: 'غرفة عائلية مزدوجة',
-  size: 36,
-  capacity: 3,
-  descFr: 'Chambre familiale de 36 m² avec un lit double et un lit simple, balcon avec vue jardin, piscine ou montagne selon disponibilité. La solution idéale pour les petites familles.',
-  descEn: 'Family room of 36 m² with one double bed and one single bed, balcony with garden, pool or mountain view. The ideal solution for small families.',
-  descAr: 'غرفة عائلية 36 م² بسرير مزدوج وسرير منفرد وشرفة مطلة على الحديقة أو المسبح أو الجبال.',
-  amenities: ['Balcon', 'Vue jardin / piscine / montagne', 'Climatisation', 'Salle de bain privée', 'TV', 'Wi-Fi gratuit', 'Lit double + lit simple'],
+  descFr: 'Chambre avec un lit double et un lit simple, pour trois personnes.',
+  descEn: 'Room with one double bed and one single bed, for three guests.',
+  descAr: 'غرفة بسرير مزدوج وسرير منفرد لثلاثة أشخاص.',
+  amenities: ['Climatisation', 'Salle de bain privée', 'TV', 'Wi-Fi gratuit'],
   images: ['/assets/images/hotel/familiale-1.webp', '/assets/images/hotel/familiale-2.webp', '/assets/images/hotel/familiale-3.webp', '/assets/images/hotel/salle-de-bain.webp'],
-
-  alt: 'Chambre familiale avec lit double et lit simple, décoration marocaine et lumière naturelle'
+  alt: 'Chambre avec lit double et lit simple'
 }];
 
 
