@@ -8,7 +8,7 @@ export default function ContactContent() {
   const { t, lang } = useLanguage();
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'success'>('idle');
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,15 +32,30 @@ export default function ContactContent() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    setStatus('sending');
-    // CONTACT FORM INTEGRATION POINT
-    // Replace with actual email service (e.g., POST to /api/contact)
-    await new Promise(r => setTimeout(r, 1200));
+    const subjects: Record<string, string> = {
+      reservation: 'Réservation',
+      info: 'Informations générales',
+      restaurant: 'Restaurant',
+      services: 'Services',
+      other: 'Autre',
+    };
+    const text = [
+      'Bonjour Palmiers Hôtel Club,',
+      '',
+      `Nom : ${form.name}`,
+      `Email : ${form.email}`,
+      form.phone && `Téléphone : ${form.phone}`,
+      `Sujet : ${subjects[form.subject]}`,
+      '',
+      form.message,
+    ]
+      .filter((l) => l !== '')
+      .join('\n');
+    window.open(`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     setStatus('success');
-    setForm({ name: '', email: '', phone: '', subject: '', message: '' });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -163,7 +178,7 @@ export default function ContactContent() {
                 <div className="size-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
                   <Icon name="CheckIcon" size={32} className="text-primary" />
                 </div>
-                <h3 className="text-lg font-bold text-foreground">{t('contact', 'success')}</h3>
+                <h3 className="text-lg font-bold text-foreground">{lang === 'fr' ? 'Appuyez sur Envoyer dans WhatsApp pour terminer.' : lang === 'en' ? 'Press Send in WhatsApp to finish.' : 'اضغط على إرسال في واتساب لإتمام العملية.'}</h3>
                 <button
                   onClick={() => setStatus('idle')}
                   className="btn-outline text-sm mx-auto"
@@ -243,22 +258,9 @@ export default function ContactContent() {
                   {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="btn-primary w-full justify-center text-sm py-3.5"
-                >
-                  {status === 'sending' ? (
-                    <>
-                      <Icon name="ArrowPathIcon" size={16} className="animate-spin" />
-                      {t('contact', 'sending')}
-                    </>
-                  ) : (
-                    <>
-                      <Icon name="PaperAirplaneIcon" size={16} />
-                      {t('contact', 'send')}
-                    </>
-                  )}
+                <button type="submit" className="whatsapp-btn w-full justify-center text-sm py-3.5">
+                  <Icon name="ChatBubbleLeftEllipsisIcon" size={16} />
+                  {lang === 'fr' ? 'Envoyer sur WhatsApp' : lang === 'en' ? 'Send via WhatsApp' : 'إرسال عبر واتساب'}
                 </button>
               </form>
             )}

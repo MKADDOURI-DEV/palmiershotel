@@ -5,6 +5,23 @@
 export const BOOKING_URL =
   'https://palmiershotelclub.nozoul.ma/#/be/20d91fed-a6ef-4913-9190-06268fd0a64b/book';
 
+// Format attendu par Nozoul : period=ARRIVEE,DEPART&adults=N(&child=N&ages=A,B), après le hash
+export function buildBookingUrl(p: {
+  arrival: string;
+  departure: string;
+  adults: number;
+  childAges: string[];
+}) {
+  const pairs = [
+    `period=${encodeURIComponent(`${p.arrival},${p.departure}`)}`,
+    `adults=${p.adults}`,
+  ];
+  if (p.childAges.length) {
+    pairs.push(`child=${p.childAges.length}`, `ages=${encodeURIComponent(p.childAges.join(','))}`);
+  }
+  return `${BOOKING_URL}?${pairs.join('&')}`;
+}
+
 export const HOTEL_CONFIG = {
   name: 'Palmiers Hôtel Club',
   tagline: {
@@ -104,19 +121,19 @@ export const ROOMS_CONFIG = [
 
 
 export const SERVICES_CONFIG = [
-{ id: 'piscine', icon: 'BeakerIcon', nameFr: 'Piscine extérieure', nameEn: 'Outdoor Pool', nameAr: 'مسبح خارجي', descFr: 'Piscine ouverte en été et toute saison', featured: true },
+{ id: 'piscine', image: '/assets/images/hotel/piscine.webp', icon: 'BeakerIcon', nameFr: 'Piscine extérieure', nameEn: 'Outdoor Pool', nameAr: 'مسبح خارجي', descFr: 'Piscine ouverte en été et toute saison', featured: true },
 { id: 'sport', icon: 'BoltIcon', nameFr: 'Salle de sport', nameEn: 'Fitness Center', nameAr: 'صالة رياضية', descFr: 'Équipements de fitness modernes' },
-{ id: 'wifi', icon: 'WifiIcon', nameFr: 'Wi-Fi gratuit', nameEn: 'Free Wi-Fi', nameAr: 'واي فاي مجاني', descFr: 'Connexion haut débit dans tout l\'hôtel' },
+{ id: 'wifi', image: '/assets/images/hotel/salon.webp', icon: 'WifiIcon', nameFr: 'Wi-Fi gratuit', nameEn: 'Free Wi-Fi', nameAr: 'واي فاي مجاني', descFr: 'Connexion haut débit dans tout l\'hôtel' },
 { id: 'parking', icon: 'TruckIcon', nameFr: 'Parking privé gratuit', nameEn: 'Free Private Parking', nameAr: 'موقف خاص مجاني', descFr: 'Parking couvert et sécurisé' },
-{ id: 'restaurant', icon: 'CakeIcon', nameFr: 'Restaurant', nameEn: 'Restaurant', nameAr: 'مطعم', descFr: 'Cuisine marocaine & internationale' },
+{ id: 'restaurant', image: '/assets/images/hotel/resto-salle.webp', icon: 'CakeIcon', nameFr: 'Restaurant', nameEn: 'Restaurant', nameAr: 'مطعم', descFr: 'Cuisine marocaine & internationale' },
 { id: 'roomservice', icon: 'BellIcon', nameFr: 'Room service', nameEn: 'Room Service', nameAr: 'خدمة الغرف', descFr: 'Service en chambre disponible' },
-{ id: 'reception', icon: 'ClockIcon', nameFr: 'Réception 24h/24', nameEn: '24/7 Reception', nameAr: 'استقبال على مدار الساعة', descFr: 'Équipe disponible à toute heure' },
+{ id: 'reception', image: '/assets/images/hotel/reception.webp', icon: 'ClockIcon', nameFr: 'Réception 24h/24', nameEn: '24/7 Reception', nameAr: 'استقبال على مدار الساعة', descFr: 'Équipe disponible à toute heure' },
 { id: 'navette', icon: 'PaperAirplaneIcon', nameFr: 'Navette aéroport', nameEn: 'Airport Shuttle', nameAr: 'مكوك المطار', descFr: 'Transfert depuis/vers l\'aéroport ERH' },
-{ id: 'jardin', icon: 'SparklesIcon', nameFr: 'Jardin', nameEn: 'Garden', nameAr: 'حديقة', descFr: 'Jardins verdoyants et ombragés' },
-{ id: 'terrasse', icon: 'SunIcon', nameFr: 'Terrasse', nameEn: 'Terrace', nameAr: 'تراس', descFr: 'Espaces extérieurs détente' },
+{ id: 'jardin', image: '/assets/images/hotel/jardin.webp', icon: 'SparklesIcon', nameFr: 'Jardin', nameEn: 'Garden', nameAr: 'حديقة', descFr: 'Jardins verdoyants et ombragés' },
+{ id: 'terrasse', image: '/assets/images/hotel/resto-terrasse.webp', icon: 'SunIcon', nameFr: 'Terrasse', nameEn: 'Terrace', nameAr: 'تراس', descFr: 'Espaces extérieurs détente' },
 { id: 'jeux', icon: 'PuzzlePieceIcon', nameFr: 'Salle de jeux', nameEn: 'Games Room', nameAr: 'غرفة الألعاب', descFr: 'Divertissement pour tous' },
-{ id: 'enfants', icon: 'HeartIcon', nameFr: 'Aire de jeux enfants', nameEn: 'Children\'s Play Area', nameAr: 'منطقة ألعاب الأطفال', descFr: 'Espace sécurisé pour les enfants' },
-{ id: 'familiales', icon: 'HomeIcon', nameFr: 'Chambres familiales', nameEn: 'Family Rooms', nameAr: 'غرف عائلية', descFr: 'Chambres adaptées aux familles' },
+{ id: 'enfants', image: '/assets/images/hotel/jeux-enfants.webp', icon: 'HeartIcon', nameFr: 'Aire de jeux enfants', nameEn: 'Children\'s Play Area', nameAr: 'منطقة ألعاب الأطفال', descFr: 'Espace sécurisé pour les enfants' },
+{ id: 'familiales', image: '/assets/images/hotel/familiale-1.webp', icon: 'HomeIcon', nameFr: 'Chambres familiales', nameEn: 'Family Rooms', nameAr: 'غرف عائلية', descFr: 'Chambres adaptées aux familles' },
 { id: 'pmr', icon: 'UserIcon', nameFr: 'Accessibilité PMR', nameEn: 'Accessibility', nameAr: 'إمكانية الوصول', descFr: 'Accès adapté aux personnes à mobilité réduite' }];
 
 

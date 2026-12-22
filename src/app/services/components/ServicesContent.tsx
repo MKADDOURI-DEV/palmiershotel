@@ -59,7 +59,7 @@ export default function ServicesContent() {
           {/* Featured: Piscine — spans 2 cols, 2 rows on desktop */}
           <div className="lg:col-span-2 lg:row-span-2 relative rounded-3xl overflow-hidden min-h-[320px] group">
             <AppImage
-              src="https://images.unsplash.com/photo-1615829317087-274bfc639e80"
+              src="/assets/images/hotel/piscine.webp"
               alt="Piscine extérieure turquoise entourée de transats et palmiers sous ciel bleu clair"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -85,9 +85,15 @@ export default function ServicesContent() {
             return (
               <div
                 key={service.id}
-                className={`service-card flex items-center gap-4 reveal ${isPMR ? 'lg:col-span-4 sm:col-span-2' : ''}`}
+                className={`service-card flex flex-wrap content-start items-center gap-4 reveal ${isPMR ? 'lg:col-span-4 sm:col-span-2' : ''}`}
                 style={{ transitionDelay: `${i % 6 * 60}ms` }}>
                 
+                {'image' in service && service.image && (
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+                  <AppImage src={service.image} alt={service.nameFr} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" />
+                </div>
+              )}
+              
                 <div className={`shrink-0 rounded-2xl flex items-center justify-center ${isPMR ? 'size-14 bg-accent/10' : 'size-12 bg-primary/10'}`}>
                   <Icon
                     name={service.icon as "BeakerIcon"}

@@ -35,7 +35,6 @@ export default function Header() {
 
   const navLinks = [
     { href: '/', label: t('nav', 'home') },
-    { href: '/#hotel', label: t('nav', 'hotel') },
     { href: '/chambres', label: t('nav', 'rooms') },
     { href: '/restaurant', label: t('nav', 'restaurant') },
     { href: '/services', label: t('nav', 'services') },

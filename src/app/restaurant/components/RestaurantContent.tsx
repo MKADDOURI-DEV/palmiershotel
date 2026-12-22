@@ -29,9 +29,11 @@ const DIET_OPTIONS = [
 
 
 const RESTAURANT_IMAGES = [
-{ src: "https://img.rocket.new/generatedImages/rocket_gen_img_1517867ae-1774737643947.png", alt: 'Salle de restaurant élégante avec éclairage chaleureux et tables dressées pour le dîner' },
-{ src: "https://img.rocket.new/generatedImages/rocket_gen_img_1a0f882bf-1771504620941.png", alt: 'Table dressée avec plats marocains colorés et décoration artisanale locale authentique' },
-{ src: "https://img.rocket.new/generatedImages/rocket_gen_img_16b2ccc96-1767313038076.png", alt: 'Terrasse restaurant extérieure avec vue sur jardin verdoyant et ambiance détendue' }];
+  { src: '/assets/images/hotel/restaurant.webp', alt: 'Terrasse du restaurant côté jardin' },
+  { src: '/assets/images/hotel/resto-salle.webp', alt: 'Salle avec banquettes' },
+  { src: '/assets/images/hotel/resto-terrasse.webp', alt: 'Tables en terrasse sous les parasols' },
+  { src: '/assets/images/hotel/cafe.webp', alt: 'Espace café' },
+  { src: '/assets/images/hotel/salon-cafe.webp', alt: 'Coin salon du café' }];
 
 
 export default function RestaurantContent() {

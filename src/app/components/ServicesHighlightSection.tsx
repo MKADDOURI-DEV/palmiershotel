@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import { useLanguage } from '@/context/LanguageContext';
 import { SERVICES_CONFIG } from '@/lib/config';
@@ -40,6 +41,11 @@ export default function ServicesHighlightSection() {
               className="service-card flex flex-col items-center text-center gap-3"
               style={{ transitionDelay: `${i * 60}ms` }}
             >
+              {'image' in service && service.image && (
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+                  <AppImage src={service.image} alt={service.nameFr} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" />
+                </div>
+              )}
               <div className="size-12 bg-primary/10 rounded-2xl flex items-center justify-center">
                 <Icon name={service.icon as "BeakerIcon"} size={22} className="text-primary" />
               </div>
