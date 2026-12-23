@@ -99,7 +99,7 @@ export default function ContactContent() {
         <p className="text-muted-foreground text-base font-medium">{t('contact', 'subtitle')}</p>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 [&>*]:min-w-0">
         {/* Left: Info + Map */}
         <div className="space-y-8">
           {/* Contact Actions */}

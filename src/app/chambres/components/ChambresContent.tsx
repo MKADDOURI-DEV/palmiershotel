@@ -53,7 +53,7 @@ export default function ChambresContent() {
       {/* Page Hero */}
       <div className="relative h-64 sm:h-80 overflow-hidden">
         <AppImage
-          src="https://img.rocket.new/generatedImages/rocket_gen_img_1c7f9a767-1776068206562.png"
+          src="/assets/images/hotel/double-1.webp"
           alt="Chambre élégante avec literie blanche, décoration marocaine chaleureuse et lumière naturelle douce"
           fill
           priority

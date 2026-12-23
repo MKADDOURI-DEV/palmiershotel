@@ -24,7 +24,7 @@ export default function ServicesContent() {
       {/* Hero */}
       <div className="relative h-56 sm:h-72 overflow-hidden">
         <AppImage
-          src="https://images.unsplash.com/photo-1604145195376-e2c8195adf29"
+          src="/assets/images/hotel/piscine.webp"
           alt="Terrasse extérieure avec vue panoramique sur les montagnes marocaines et atmosphère détendue"
           fill
           priority
@@ -105,7 +105,7 @@ export default function ServicesContent() {
                   <p className={`font-bold text-foreground ${isPMR ? 'text-base' : 'text-sm'}`}>
                     {lang === 'fr' ? service.nameFr : lang === 'en' ? service.nameEn : service.nameAr}
                   </p>
-                  <p className="text-xs text-muted-foreground mt-0.5 font-medium truncate">{service.descFr}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 font-medium ">{service.descFr}</p>
                 </div>
                 <Icon name="CheckCircleIcon" size={18} className="text-primary/40 shrink-0" />
               </div>);

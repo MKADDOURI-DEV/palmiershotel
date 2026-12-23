@@ -35,7 +35,7 @@ export default function HotelIntroSection() {
           <div className="relative reveal">
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-hero">
               <AppImage
-                src="https://img.rocket.new/generatedImages/rocket_gen_img_15af5a251-1766773680634.png"
+                src="/assets/images/hotel/reception.webp"
                 alt="Hall d'accueil chaleureux de l'hôtel avec décoration marocaine traditionnelle et lumière dorée tamisée"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

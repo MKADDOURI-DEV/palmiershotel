@@ -5,10 +5,10 @@ import Icon from '@/components/ui/AppIcon';
 import { useLanguage } from '@/context/LanguageContext';
 
 const POOL_IMAGES = [
-{ src: "https://images.unsplash.com/photo-1615829317087-274bfc639e80", alt: 'Piscine extérieure turquoise entourée de transats blancs et palmiers tropicaux sous ciel bleu' },
-{ src: "https://images.unsplash.com/photo-1594516912818-093febcbc6e5", alt: 'Zone de détente piscine avec transats et parasols au bord de l\'eau bleue cristalline' },
-{ src: "https://images.unsplash.com/photo-1604145195376-e2c8195adf29", alt: 'Terrasse extérieure avec vue panoramique sur les montagnes marocaines au coucher du soleil' },
-{ src: "https://images.unsplash.com/photo-1708332753447-f25529f3fc72", alt: 'Jardin luxuriant avec palmiers et allées ombragées sous ciel bleu marocain' }];
+{ src: '/assets/images/hotel/piscine.webp', alt: 'Piscine extérieure turquoise entourée de transats blancs et palmiers tropicaux sous ciel bleu' },
+{ src: '/assets/images/hotel/vue-piscine-2.webp', alt: 'Zone de détente piscine avec transats et parasols au bord de l\'eau bleue cristalline' },
+{ src: '/assets/images/hotel/resto-terrasse.webp', alt: 'Terrasse extérieure avec vue panoramique sur les montagnes marocaines au coucher du soleil' },
+{ src: '/assets/images/hotel/jardin.webp', alt: 'Jardin luxuriant avec palmiers et allées ombragées sous ciel bleu marocain' }];
 
 
 export default function PoolSection() {

@@ -48,7 +48,7 @@ export default function GalerieContent() {
       {/* Page Hero */}
       <div className="relative h-56 sm:h-72 overflow-hidden">
         <AppImage
-          src="https://images.unsplash.com/photo-1612454882572-213cae7a2284"
+          src="/assets/images/hotel/terrasse.webp"
           alt="Vue extérieure de l'hôtel palmiers avec architecture marocaine, végétation luxuriante et ciel bleu"
           fill
           priority

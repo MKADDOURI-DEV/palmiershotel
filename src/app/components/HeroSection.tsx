@@ -20,7 +20,7 @@ export default function HeroSection() {
 
   return (
     <>
-      <section className="relative min-h-screen flex items-end pb-20 pt-0 overflow-hidden">
+      <section className="relative min-h-screen flex items-end pb-20 pt-28 overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, i) => (
@@ -60,26 +60,22 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Star rating badge top-left */}
-        <div className="absolute top-24 left-6 sm:left-16 z-10">
-          <div className="glass-card px-4 py-2 rounded-full flex items-center gap-1.5">
-            {Array.from({ length: HOTEL_CONFIG?.stars })?.map((_, i) =>
-            <Icon key={i} name="StarIcon" size={12} className="text-amber-400 fill-current" />
-            )}
-            <span className="text-xs font-bold text-foreground ml-1">{HOTEL_CONFIG?.stars} {t('common', 'stars')}</span>
-          </div>
-        </div>
-
         {/* Hero Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-          <div className="max-w-3xl space-y-6">
+          <div className="max-w-2xl space-y-5">
             {/* Label */}
-            <div className="inline-flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="pill-accent">{HOTEL_CONFIG?.address?.city}, {HOTEL_CONFIG?.address?.country}</span>
+              <div className="glass-card px-4 py-1.5 rounded-full flex items-center gap-1.5">
+                {Array.from({ length: HOTEL_CONFIG?.stars })?.map((_, i) =>
+                <Icon key={i} name="StarIcon" size={12} className="text-amber-400 fill-current" />
+                )}
+                <span className="text-xs font-bold text-foreground ml-1">{HOTEL_CONFIG?.stars} {t('common', 'stars')}</span>
+              </div>
             </div>
 
             {/* Headline */}
-            <h1 className="text-hero-xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 className="text-[clamp(2.25rem,min(5.5vw,8.5vh),4.5rem)] font-extrabold tracking-tight text-white leading-[1.1]">
               {t('hero', 'tagline')}
             </h1>
 

@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
 import { useLanguage } from '@/context/LanguageContext';
@@ -17,6 +18,9 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const pathname = usePathname();
+  // Fond transparent uniquement en haut de la home ; ailleurs le menu reste lisible
+  const solid = scrolled || pathname !== '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -48,7 +52,7 @@ export default function Header() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
+          solid
             ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border'
             : 'bg-transparent'
         }`}
@@ -58,7 +62,7 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Palmiers Hôtel Club — Accueil">
             <AppLogo
               size={96}
-              className={`[&_img]:h-12 sm:[&_img]:h-16 [&_img]:w-auto ${scrolled ? '' : '[&_img]:invert'}`}
+              className={`[&_img]:h-12 sm:[&_img]:h-16 [&_img]:w-auto ${solid ? '' : '[&_img]:invert'}`}
             />
           </Link>
 
@@ -69,7 +73,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors hover:bg-primary/10 hover:text-primary ${
-                  scrolled ? 'text-foreground' : 'text-white/90'
+                  !solid ? 'text-white/90' : pathname === link.href ? 'text-primary bg-primary/10' : 'text-foreground'
                 }`}
               >
                 {link.label}
@@ -84,7 +88,7 @@ export default function Header() {
               <button
                 onClick={() => setLangOpen(!langOpen)}
                 className={`flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                  scrolled ? 'text-foreground hover:bg-muted' : 'text-white hover:bg-white/20'
+                  solid ? 'text-foreground hover:bg-muted' : 'text-white hover:bg-white/20'
                 }`}
                 aria-label="Changer de langue"
               >
@@ -112,7 +116,7 @@ export default function Header() {
             <a
               href={`tel:${HOTEL_CONFIG.phone}`}
               className={`hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border transition-all hover:scale-105 ${
-                scrolled
+                solid
                   ? 'border-border text-foreground hover:border-primary hover:text-primary'
                   : 'border-white/40 text-white hover:bg-white/20'
               }`}
@@ -134,7 +138,7 @@ export default function Header() {
             {/* Mobile hamburger */}
             <button
               className={`lg:hidden p-2 rounded-lg transition-colors ${
-                scrolled ? 'text-foreground hover:bg-muted' : 'text-white hover:bg-white/20'
+                solid ? 'text-foreground hover:bg-muted' : 'text-white hover:bg-white/20'
               }`}
               onClick={() => setMobileOpen(true)}
               aria-label="Ouvrir le menu"

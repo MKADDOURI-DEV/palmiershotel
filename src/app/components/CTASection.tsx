@@ -16,7 +16,7 @@ export default function CTASection() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="relative rounded-4xl overflow-hidden min-h-[320px] flex items-center">
             <AppImage
-              src="https://images.unsplash.com/photo-1591497840334-d97a4decb711"
+              src="/assets/images/hotel/jardin.webp"
               alt="Palmeraie dense avec lumière dorée filtrant entre les feuilles, ambiance oasis marocaine paisible"
               fill
               sizes="(max-width: 1280px) 100vw, 1280px"
